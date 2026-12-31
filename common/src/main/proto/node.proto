@@ -1,0 +1,18 @@
+syntax = "proto3";
+
+package kv;
+
+option java_package = "kv.proto";
+option java_multiple_files = true;
+
+// Operações que um nó de armazenamento oferece.
+service StorageNode {
+  // Confirma que o nó está no ar e diz quem ele é.
+  rpc Ping(PingRequest) returns (PingReply);
+}
+
+message PingRequest {}
+
+message PingReply {
+  string node_id = 1;
+}
